@@ -44,8 +44,8 @@ Customer sessions last up to seven days. Signing out of a demo account ends acce
 Live at https://saffron.gautamgoklani.com. Vercel serves the site and forwards /api to a Cloudflare Worker, so cookies stay on one domain. The Worker reaches a Neon PostgreSQL database in Singapore through Hyperdrive. vercel.json and wrangler.jsonc hold the configuration.
 
 - **Site**: the Vercel project is connected to this GitHub repository. A push to main deploys the site. API calls from preview deployments reach the production database.
-- **API**: run `pnpm run deploy` after changing apps/api or packages. A push does not deploy it. Sign in first with `pnpm exec wrangler login`.
-- **Database**: run `pnpm db:migrate` with DATABASE_URL set to the direct Neon connection string before deploying a change that adds a migration.
+- **API**: Cloudflare Workers Builds is connected to the same repository. A push to main deploys the Worker with `npx wrangler deploy`. To deploy by hand, sign in with `pnpm exec wrangler login` and run `pnpm run deploy`.
+- **Database**: run `pnpm db:migrate` with DATABASE_URL set to the direct Neon connection string before pushing a change that adds a migration. Neither deployment runs migrations.
 
 ADMIN_PASSWORD, SESSION_SECRET and PROXY_KEY are plain text variables on the Worker. PROXY_KEY is also a Config variable in Vercel's production environment, with the same value. Anyone with access to those dashboards can read them. Never add them to wrangler.jsonc, because this repository is public. To change one, edit it in the Cloudflare dashboard. After changing PROXY_KEY in both places, redeploy the site too. The Worker uses it to trust the visitor address Vercel reports, so sign-in limits count each visitor separately.
 
