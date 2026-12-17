@@ -1,0 +1,509 @@
+#root:has(.staff) > :is(header, footer) {
+  display: none;
+}
+.staff {
+  display: grid;
+  grid-template-columns: 242px minmax(0, 1fr);
+  padding: 0;
+  min-height: 100dvh;
+  background: #f7f5f0;
+  color: #23332b;
+}
+.staffAccess {
+  max-width: 820px;
+  margin: auto;
+}
+.rail {
+  background: #18392f;
+  color: #fff9eb;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px 18px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+.rail a,
+.rail button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  font: 500 15px DM;
+  color: inherit;
+  background: none;
+  border-radius: 10px;
+}
+.rail .staffBrand {
+  font: 600 24px/1 Courtyard;
+  padding: 0 4px;
+  letter-spacing: -0.03em;
+  gap: 8px;
+}
+.staffBrand img {
+  width: 38px;
+  border-radius: 10px;
+}
+.workPanel legend {
+  font-size: 14px;
+}
+.rail small,
+.staffHeading small {
+  font: 600 11px DM;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.rail small {
+  color: #b3cabe;
+  margin: 38px 16px 6px;
+}
+.staffTabs {
+  display: grid;
+  gap: 6px;
+  margin-bottom: auto;
+}
+.rail button:hover,
+.rail a:hover {
+  background: #ffffff15;
+  transform: none;
+}
+.rail button[aria-pressed="true"] {
+  background: #fff6e4;
+  color: #273d33;
+}
+.rail b {
+  margin-left: auto;
+  background: #b33f13;
+  color: white;
+  padding: 1px 7px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.rail .exit {
+  border-top: 1px solid #ffffff30;
+  border-radius: 0;
+}
+.workspace {
+  padding: clamp(22px, 3.7vw, 64px);
+  min-width: 0;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+.staffHeading,
+.tools,
+.queueTabs,
+.ticketActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.staffHeading {
+  justify-content: space-between;
+}
+.staffHeading small {
+  color: #806349;
+}
+.staffHeading h2 {
+  font-size: clamp(42px, 4vw, 64px);
+  margin: 6px 0 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 30px 0;
+}
+.metrics button,
+.workPanel {
+  background: #fffefa;
+  border: 1px solid #e4ded2;
+  border-radius: 16px;
+  box-shadow: 0 3px 8px #263c3004;
+  color: inherit;
+}
+.metrics button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  text-align: left;
+  padding: clamp(14px, 1.6vw, 26px);
+}
+.metrics b {
+  grid-area: 1/1;
+  font: 600 34px DM;
+  line-height: 1;
+}
+.metrics svg {
+  grid-area: 1/2;
+  color: #a83e18;
+}
+.metrics span {
+  grid-column: 1/-1;
+  color: #68675f;
+  font-weight: 500;
+}
+.metrics button:hover {
+  background: #fff8eb;
+  color: inherit;
+  border-color: #d7af91;
+}
+.workPanel {
+  padding: clamp(16px, 2vw, 32px);
+  margin: 0;
+  min-width: 0;
+}
+.workPanel > h3 {
+  margin: 0 0 18px;
+  font: 600 24px DM;
+  letter-spacing: -0.04em;
+}
+.workPanel p {
+  max-width: none;
+  font-size: 14px;
+}
+.workPanel button {
+  font-size: 14px;
+  padding: 10px 15px;
+  min-height: 40px;
+}
+.workPanel .outline {
+  background: none;
+  outline: none;
+  border: 1px solid #d8d1c3;
+  color: #784025;
+}
+.workPanel .outline:hover {
+  background: #fff0de;
+}
+.workPanel button:focus-visible {
+  outline: 2px solid var(--red);
+}
+.tools {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.tools input[type="search"] {
+  flex: 1;
+  max-width: 420px;
+  min-width: min(100%, 180px);
+}
+.tools > :last-child:not(.push + *),
+.tools > .push {
+  margin-left: auto;
+}
+.tools span {
+  font-size: 13px;
+  color: #67695f;
+}
+.queueTabs {
+  margin: 18px 0;
+  gap: 6px;
+}
+.queueTabs button {
+  border-radius: 22px;
+  font-size: 13px;
+  padding: 7px 12px;
+  min-height: 36px;
+}
+.queueTabs button[aria-pressed="false"] {
+  background: #f3f1eb;
+  color: #454942;
+}
+.ticketActions {
+  margin-top: 16px;
+}
+.ticketActions:empty {
+  display: none;
+}
+.menuRow,
+.bookingRow {
+  display: grid;
+  grid-template-columns: 60px minmax(100px, 1fr) 72px 94px auto;
+  gap: 18px;
+  align-items: center;
+  font-size: 14px;
+}
+.menuRow img {
+  width: 60px;
+  height: 56px;
+  border-radius: 9px;
+}
+.menuRow > div > div,
+.bookingRow > div > div {
+  color: #71695e;
+  font-size: 13px;
+}
+.menuRow .row,
+.bookingRow .row {
+  gap: 8px;
+  margin: 0;
+  justify-content: flex-end;
+}
+.menuRow .status,
+.bookingRow .status {
+  justify-self: start;
+}
+.workPanel article:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.bookingRow {
+  grid-template-columns: 140px 1fr 100px 190px;
+}
+.workPanel form {
+  max-width: 800px;
+  background: #faf8f1;
+  padding: 20px;
+}
+.dishEditor {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+.dishEditor:not(.bookingForm) label:nth-child(-n + 2),
+.dishEditor .photoField,
+.dishEditor .formActions {
+  grid-column: 1/-1;
+}
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dishEditor .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.photoGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.workPanel .photoGrid button {
+  width: 68px;
+  height: 60px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+}
+.photoGrid img {
+  height: 100%;
+  border-radius: 0;
+}
+.workPanel .photoGrid button[aria-pressed="true"] {
+  outline: 3px solid #1c4637;
+  outline-offset: 2px;
+}
+.settingsForm .chipField {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.chipList,
+.chipAdd,
+.hoursRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.chipList span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #ece7da;
+  border-radius: 20px;
+  padding: 3px 4px 3px 13px;
+  font-size: 14px;
+}
+.chipList .none {
+  background: none;
+  padding: 0;
+  color: #71695e;
+}
+.workPanel .chipList button {
+  min-height: 28px;
+  width: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  color: #784025;
+}
+.workPanel .chipList button:hover {
+  background: #fffdf7;
+}
+.hoursRow {
+  display: grid;
+  grid-template-columns: 64px repeat(2, minmax(0, 150px));
+}
+.hoursRow input {
+  width: 100%;
+  padding-inline: 8px;
+}
+.hoursRow b {
+  font-size: 14px;
+}
+.settingsForm .pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.workPanel .calendar button {
+  min-height: 58px;
+  padding: 3px;
+}
+@media (max-width: 1120px) {
+  .staff {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .rail {
+    position: static;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    padding: 14px 4vw;
+  }
+  .rail small {
+    display: none;
+  }
+  .rail .exit {
+    border: 0;
+  }
+  .staffTabs {
+    grid-area: 2/1/3/-1;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .rail button,
+  .rail a {
+    padding: 9px 12px;
+  }
+}
+@media (max-width: 820px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .menuRow {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .menuRow img {
+    width: 48px;
+    height: 48px;
+  }
+  .menuRow,
+  .bookingRow {
+    gap: 12px;
+  }
+  .menuRow .status {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .menuRow .row {
+    grid-column: 2/-1;
+    grid-row: 2;
+  }
+  .bookingRow {
+    grid-template-columns: auto 1fr;
+  }
+  .bookingRow .row {
+    grid-column: 2;
+  }
+  .workPanel .row button {
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 590px) {
+  .workspace {
+    padding: 22px 12px;
+  }
+  .rail {
+    padding: 12px;
+    gap: 8px;
+  }
+  .rail .staffBrand {
+    font-size: 19px;
+    max-width: 122px;
+  }
+  .rail button,
+  .rail a {
+    font-size: 13px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .staffTabs {
+    gap: 4px;
+  }
+  .staffTabs button {
+    flex: 1;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 11px;
+    padding: 7px 3px;
+    position: relative;
+  }
+  .staffTabs b {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    font-size: 10px;
+  }
+  .rail > a:not(.staffBrand) svg,
+  .exit svg {
+    display: none;
+  }
+  .metrics span {
+    font-size: 12px;
+  }
+  .metrics b {
+    font-size: 26px;
+  }
+  .workPanel .row button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .workPanel .month .row {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .month h3 {
+    font-size: 24px;
+  }
+  .workPanel .calendar button {
+    padding: 0;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+  .menuRow .row {
+    grid-column: 1/-1;
+    grid-row: 3;
+    justify-content: flex-start;
+  }
+  .bookingRow {
+    grid-template-columns: 1fr auto;
+  }
+  .bookingRow > div:nth-child(2) {
+    grid-area: 2/1/3/-1;
+  }
+  .bookingRow .row {
+    grid-area: 3/1/4/-1;
+    justify-content: flex-start;
+  }
+  .dishEditor {
+    grid-template-columns: 1fr;
+  }
+  .tools > :last-child:not(.push + *),
+  .tools > .push {
+    margin-left: 0;
+  }
+}

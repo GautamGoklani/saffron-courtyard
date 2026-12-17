@@ -1,0 +1,30 @@
+{
+  // Cloudflare configuration. See "Deploy to Cloudflare" in README.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saffron-courtyard",
+  "main": "apps/api/src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Create this with caching disabled, then paste its id here.
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }
+  ],
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "saffron-courtyard-photos" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "API", "class_name": "Api" },
+      { "name": "FEEDS", "class_name": "OrderFeed" },
+      { "name": "LIMITS", "class_name": "Limiter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Api", "OrderFeed", "Limiter"] }
+  ]
+}

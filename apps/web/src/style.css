@@ -1,0 +1,401 @@
+@import "tailwindcss";
+:root {
+  --ink: #28392c;
+  --red: #a43c21;
+  --line: #dfd4be;
+  color: var(--ink);
+  font:
+    16px/1.55 DM,
+    sans-serif;
+  background: #faf6ea;
+}
+* {
+  box-sizing: border-box;
+}
+header,
+footer,
+nav,
+.row,
+.brand,
+button,
+.btn,
+.under {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 21px 6vw;
+  border-bottom: 1px solid var(--line);
+}
+header {
+  position: relative;
+  z-index: 2;
+  background: #faf6ea;
+}
+.brand {
+  gap: 9px;
+  font: 32px/0.95 Georgia;
+  color: var(--red);
+  letter-spacing: -1px;
+}
+.brand b {
+  display: block;
+  font: 600 10px Arial;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+nav {
+  gap: 3vw;
+  font-size: 15px;
+}
+nav a.active,
+.under {
+  color: var(--red);
+  border-bottom: 1px solid;
+  padding: 5px 0;
+}
+nav a:hover {
+  color: var(--red);
+}
+button,
+.btn {
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
+  background: var(--red);
+  color: white;
+  padding: 14px 23px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+button:hover,
+.btn:hover {
+  background: #783016;
+  color: white;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.burger {
+  display: none;
+}
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+main {
+  flex: 1 0 auto;
+}
+:where(main) section {
+  padding: 65px 6vw;
+}
+.split {
+  display: grid;
+  grid-template-columns: 46% 50%;
+  gap: 4%;
+  align-items: center;
+}
+
+small {
+  color: #62594d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.eyebrow,
+.intro small,
+footer small {
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 2.4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+h1,
+h2,
+h3 {
+  font:
+    normal clamp(52px, 6vw, 100px)/1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+
+em {
+  color: var(--red);
+}
+p {
+  max-width: 49ch;
+  color: #615d51;
+  margin: 16px 0 26px;
+  overflow-wrap: anywhere;
+}
+
+.row {
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.under {
+  gap: 10px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+h2 {
+  font-size: clamp(40px, 4.5vw, 74px);
+}
+h3 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  text-align: left;
+  margin-top: 36px;
+}
+article {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+article img {
+  aspect-ratio: 1.3;
+}
+article p {
+  margin: 0 0 14px;
+}
+strong {
+  color: var(--red);
+}
+form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 46px);
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  max-width: 660px;
+  margin: 22px 0;
+}
+label,
+legend {
+  font-size: 14px;
+  font-weight: 600;
+}
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  display: block;
+  border: 1px solid #cebea5;
+  padding: 12px;
+  background: white;
+  border-radius: 7px;
+  color: var(--ink);
+  font: 16px DM, Arial, sans-serif;
+  max-width: 100%;
+}
+label
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  width: 100%;
+  margin-top: 5px;
+}
+input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--red);
+}
+fieldset {
+  min-width: 0;
+  margin-top: 14px;
+}
+.outline {
+  background: transparent;
+  color: var(--red);
+  border-color: #c79680;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 8px;
+}
+.calendar button {
+  padding: 10px;
+}
+
+dialog {
+  margin: auto;
+  max-width: min(90vw, 70vh);
+  border-radius: 12px;
+  padding: 12px;
+}
+dialog::backdrop {
+  background: #18140cbb;
+}
+dialog button {
+  margin-top: 10px;
+}
+footer {
+  background: var(--ink);
+  color: #faf6ea;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-block: 40px;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: grid;
+    position: absolute;
+    background: #faf6ea;
+    inset: 100% 0 auto;
+    padding: 20px 6vw;
+    box-shadow: 0 12px 15px #0001;
+  }
+  .burger {
+    display: flex;
+    background: transparent;
+    color: var(--ink);
+    padding: 5px;
+  }
+  header .btn {
+    margin-left: auto;
+    margin-right: 8px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 580px) {
+  :where(main) section {
+    padding: 38px 5vw;
+  }
+  header {
+    padding: 15px 4vw;
+  }
+  .brand {
+    font-size: 24px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .brand b {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+  header .btn {
+    font-size: 12px;
+    padding: 10px 12px;
+    margin-right: 2px;
+  }
+  header .btn svg {
+    display: none;
+  }
+
+  .under {
+    font-size: 14px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow:before {
+  content: "";
+  height: 1px;
+  width: 44px;
+  background: currentColor;
+}
+.brand {
+  color: var(--red);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b87922;
+  outline-offset: 4px;
+}
+@media (max-width: 380px) {
+  header .btn {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .brand {
+    gap: 1px;
+  }
+
+  .under {
+    font-size: 13px;
+  }
+}
+.month {
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+.month .row {
+  justify-content: space-between;
+}
+.calendar {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+.calendar button {
+  flex-direction: column;
+  border-radius: 8px;
+  gap: 2px;
+  padding: 5px;
+  min-height: 60px;
+}
+.calendar button span {
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+  .calendar {
+    gap: 3px;
+  }
+  .calendar button span {
+    font-size: 9px;
+  }
+  .calendar button {
+    padding: 1px;
+  }
+  .month button {
+    padding-inline: 6px;
+  }
+}

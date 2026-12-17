@@ -1,0 +1,578 @@
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+footer h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+footer h3 img {
+  width: 36px;
+  border-radius: 9px;
+}
+header {
+  gap: clamp(6px, 1.15vw, 20px);
+}
+header nav {
+  gap: clamp(12px, 2vw, 36px);
+}
+.savedLink + .savedLink {
+  margin-left: 0;
+}
+.compactReserve {
+  display: none;
+}
+@media (max-width: 1120px) {
+  header .btn {
+    display: none;
+  }
+  .compactReserve {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  header .btn {
+    display: flex;
+  }
+  .compactReserve {
+    display: none;
+  }
+}
+@media (max-width: 530px) {
+  header .btn {
+    display: none;
+  }
+  .compactReserve {
+    display: block;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+}
+.shop {
+  overflow-wrap: anywhere;
+}
+.shop h1 {
+  font-size: clamp(46px, 5vw, 82px);
+}
+.shop .under {
+  width: fit-content;
+  max-width: 100%;
+}
+.product,
+.checkout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  margin-top: 32px;
+  align-items: center;
+}
+.product > img {
+  aspect-ratio: 1.12;
+  border-radius: 22px;
+}
+.price {
+  font-size: 24px;
+}
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf7;
+}
+.quantity button,
+.quantity button:hover {
+  padding: 10px;
+  background: none;
+  color: var(--red);
+  min-height: 40px;
+}
+.quantity output {
+  min-width: 2ch;
+  text-align: center;
+}
+.checkout {
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  align-items: start;
+}
+.cartLine {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cartLine img {
+  width: 84px;
+  aspect-ratio: 1;
+}
+.cartLine .outline {
+  padding: 10px;
+}
+.lineName {
+  flex: 1;
+  min-width: 120px;
+}
+.lineName a {
+  font-weight: 600;
+}
+.receipt,
+.tickets > div {
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 16px;
+  min-width: 0;
+}
+.receipt form {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.receipt h3,
+.shop form h3 {
+  margin: 12px 0;
+}
+.receipt > .under {
+  margin-bottom: 20px;
+}
+.receipt > button {
+  width: 100%;
+}
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
+.tickets > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.ticketHead,
+.tickets li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.tickets li {
+  padding: 5px 0;
+}
+.tickets ul {
+  border-block: 1px solid var(--line);
+  margin: 14px 0;
+  padding: 10px 0;
+}
+.tickets p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.tickets small {
+  color: #62594d;
+}
+.status {
+  display: inline-block;
+  color: #254f41;
+  background: #e0ede1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+.Received {
+  color: #873210;
+  background: #ffe1c7;
+}
+.Preparing {
+  background: #fcf0bf;
+  color: #70510d;
+}
+.Cancelled,
+.Collected,
+.Completed {
+  background: #eeeae5;
+  color: #655e55;
+}
+@media (max-width: 840px) {
+  .product,
+  .checkout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product > img {
+    max-height: 46vh;
+  }
+  .cartLine {
+    gap: 10px;
+  }
+  .cartLine img {
+    width: 64px;
+  }
+  .lineName {
+    min-width: calc(100% - 80px);
+  }
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #746d61;
+  font-size: 13px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.orderNotice {
+  display: grid;
+  background: #e0ede1;
+  color: #1c4637;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.tickets .orderNotice {
+  margin: 0 0 16px;
+}
+.eta {
+  font-weight: 600;
+  color: #295237;
+}
+.contactLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.contactLine a {
+  text-decoration: underline;
+}
+.receipt h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.receipt h3 strong {
+  font: 600 24px DM;
+  letter-spacing: -0.02em;
+}
+.receipt .notice {
+  background: #fcf0bf;
+  color: #594009;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.receipt fieldset + button {
+  margin-top: 18px;
+}
+.shop .addMore {
+  margin-top: 18px;
+}
+.address .status {
+  margin-bottom: 8px;
+}
+.method,
+.accountTabs,
+.addressActions,
+.bookHeading,
+.ordersHeading,
+.visitCard {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.method {
+  background: #f4ebda;
+  padding: 5px;
+  border-radius: 12px;
+  margin: 14px 0 22px;
+  gap: 4px;
+}
+.method button {
+  flex: 1;
+  padding: 11px 5px;
+  gap: 6px;
+}
+.method button[aria-pressed="false"],
+.accountTabs button[aria-pressed="false"] {
+  background: none;
+  color: #51483d;
+}
+.method button[aria-pressed="true"],
+.accountTabs button[aria-pressed="true"] {
+  background: #1c4637;
+  color: white;
+}
+.accountTabs {
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 24px 0;
+  gap: 5px;
+}
+.accountTabs button {
+  padding: 10px 16px;
+}
+.accountTabs button:hover,
+.method button:hover {
+  box-shadow: 0 2px 8px #372f2215;
+}
+.bookHeading,
+.visitCard {
+  margin: 16px 0;
+}
+.bookHeading button,
+.visitCard a {
+  margin-left: auto;
+}
+.bookHeading button,
+.addressActions button {
+  padding: 8px 12px;
+  font-size: 13px;
+  align-items: center;
+  gap: 5px;
+}
+.addressList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 14px;
+}
+.address {
+  padding: 16px;
+  background: #fffdf7;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.address.selected {
+  border-color: #28503e;
+  background: #f5f8ef;
+}
+.addressActions {
+  margin-top: 14px;
+  gap: 6px;
+}
+.addressActions button[aria-pressed="true"] {
+  background: #1c4637;
+}
+.destination {
+  line-height: 1.55;
+  font-size: 14px;
+  color: #675948;
+  overflow-wrap: anywhere;
+}
+.destination b {
+  color: var(--ink);
+}
+.receipt .addressBook {
+  margin-bottom: 20px;
+}
+.receipt .addressList {
+  grid-template-columns: 1fr;
+}
+.receipt .addressBook form {
+  margin-block: 16px;
+  gap: 12px;
+  min-width: 0;
+}
+.addressBook label,
+.profile label {
+  min-width: 0;
+}
+.addressBook input {
+  min-width: 0;
+}
+.receipt fieldset {
+  margin: 0;
+}
+.tickets .destination {
+  margin-top: 12px;
+  background: #f7f1e6;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.ordersHeading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ordersHeading span {
+  font-size: 13px;
+  color: #79634f;
+}
+.ordersHeading .connected {
+  color: #245942;
+}
+.connected:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #41875a;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.tracking {
+  margin: 16px 0;
+  font-size: 12px;
+  color: #776d62;
+}
+.tracking ol {
+  padding: 0;
+  margin: 0 0 8px;
+}
+.tracking li {
+  position: relative;
+  display: flex;
+  justify-content: start;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.tracking i {
+  background: #ece6da;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+.tracking li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: calc(50% + 9px);
+  height: calc(100% - 18px);
+  width: 2px;
+  background: #ece6da;
+}
+.tracking .done i {
+  background: #27583e;
+  color: white;
+}
+.tracking .done:not([aria-current]):after {
+  background: #27583e;
+}
+.tracking .done {
+  color: #295237;
+}
+.tracking [aria-current] {
+  font-weight: bold;
+}
+.tickets .status {
+  white-space: nowrap;
+}
+.Outfordelivery {
+  background: #e2edf7;
+  color: #244464;
+}
+.shop .tickets > div {
+  justify-content: flex-start;
+}
+.shop .tickets > div > button {
+  margin-top: auto;
+}
+@media (max-width: 620px) {
+  .accountTabs button {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .receipt .address {
+    padding: 11px;
+  }
+  .addressActions button {
+    padding: 9px 8px;
+  }
+  .visitCard a {
+    margin-left: 0;
+  }
+  .ordersHeading h3 {
+    margin: 10px 0;
+  }
+}
+.customerArea {
+  padding-block: 36px;
+}
+.customerArea h1 {
+  font-size: clamp(38px, 4vw, 64px);
+  margin-block: 10px;
+}
+.customerActions {
+  margin: 12px 0;
+}
+.customerActions button,
+.customerActions .btn {
+  padding: 10px 16px;
+}
+.ordersHeading h3 {
+  margin: 8px 0;
+}
+.ordersHeading a {
+  font-size: 14px;
+  margin-right: auto;
+}
+.ordersHeading {
+  gap: 18px;
+}
+.demoHint {
+  max-width: none;
+  font-size: 14px;
+}
+.customerArea .tickets .tracking {
+  padding: 12px 0 0;
+  margin: 0 0 12px;
+}
+.customerArea .tickets .tracking li {
+  padding-block: 3px;
+}
+.customerArea .tickets .tracking li[aria-current] {
+  font-weight: 700;
+}
+.customerArea .tickets > div > button {
+  margin-top: 20px;
+}
+@media (min-width: 760px) {
+  .customerArea {
+    position: relative;
+  }
+  .customerActions {
+    position: absolute;
+    right: var(--pad);
+    top: 60px;
+  }
+  .customerArea h1 {
+    max-width: 65%;
+  }
+}
+@media (max-width: 620px) {
+  .customerArea {
+    padding-top: 22px;
+  }
+  .customerArea .accountTabs {
+    margin-block: 14px;
+    gap: 3px;
+    padding: 6px 0;
+  }
+  .customerArea .accountTabs button {
+    padding: 9px;
+  }
+  .ordersHeading {
+    gap: 8px 14px;
+  }
+  .ordersHeading h3 {
+    font-size: 25px;
+  }
+  .ordersHeading a {
+    font-size: 13px;
+  }
+  .ordersHeading span {
+    font-size: 12px;
+  }
+}

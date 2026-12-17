@@ -1,0 +1,48 @@
+{
+  "name": "saffron-courtyard",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx apps/api/dev.ts",
+    "build": "vite build apps/web",
+    "deploy": "pnpm build && wrangler deploy --config apps/web/dist/saffron_courtyard/wrangler.json",
+    "check": "tsc --noEmit && tsc --noEmit -p apps/api",
+    "test": "vitest run tests/",
+    "e2e": "playwright test e2e",
+    "db:up": "docker compose up -d --wait",
+    "db:migrate": "node --env-file-if-exists=.env --import tsx packages/database/migrate.ts",
+    "db:generate": "drizzle-kit generate",
+    "local": "pnpm db:up && pnpm db:migrate && pnpm dev"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.0",
+    "drizzle-orm": "^0.45.0",
+    "hono": "^4.12.0",
+    "lucide-react": "^1.0.0",
+    "motion": "^12.23.0",
+    "postgres": "^3.4.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.65.0",
+    "react-router-dom": "^7.9.0",
+    "sonner": "^2.0.7",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.2",
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.174.0"
+  }
+}
