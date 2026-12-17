@@ -1,21 +1,19 @@
 {
-  // Cloudflare configuration. See "Deploy to Cloudflare" in README.md.
+  // The API on Cloudflare. Vercel serves the site, see vercel.json and "Deploy" in README.md.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "saffron-courtyard",
   "main": "apps/api/src/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  "assets": {
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
-  // Create this with caching disabled, then paste its id here.
+  // ADMIN_PASSWORD, SESSION_SECRET and PROXY_KEY are plain text variables set on
+  // the Worker. This repository is public, so never add them here. keep_vars
+  // stops deployments from deleting them.
+  "keep_vars": true,
+  "vars": { "WEB_ORIGIN": "https://saffron.gautamgoklani.com" },
+  // Created with caching disabled. The id is not a credential.
   "hyperdrive": [
-    { "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }
-  ],
-  "r2_buckets": [
-    { "binding": "PHOTOS", "bucket_name": "saffron-courtyard-photos" }
+    { "binding": "HYPERDRIVE", "id": "bb1431a2994148cea276028e6953d971" }
   ],
   "durable_objects": {
     "bindings": [

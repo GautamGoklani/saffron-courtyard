@@ -115,7 +115,8 @@ orderRoutes.get("/events", async (c) => {
   if (c.req.header("Upgrade") !== "websocket")
     throw new HTTPException(426, { message: "Connect with a WebSocket." });
   // Browsers do not apply same-origin rules to sockets.
-  if (c.req.header("Origin") !== new URL(c.req.url).origin)
+  const origin = c.req.header("Origin");
+  if (origin !== new URL(c.req.url).origin && origin !== env.WEB_ORIGIN)
     throw new HTTPException(403, { message: "Invalid request" });
   return env.FEEDS.getByName(await owner(c)).fetch(c.req.raw);
 });

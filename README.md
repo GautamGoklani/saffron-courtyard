@@ -39,25 +39,20 @@ Customer sessions last up to seven days. Signing out of a demo account ends acce
 - The Workers free plan allows 10 ms of CPU per request. Time spent waiting on the database does not count. Keep slow work out of the API: passwords are stretched in the browser (apps/web/src/services/password.ts), photos are resized there, and staff lists load every open item plus recent history only. Do not add server-side password hashing such as scrypt or bcrypt. Accounts registered before this change cannot sign in and need registering again with another email or a fresh database.
 - The public Worker (apps/api/src/worker.ts) only serves photos and passes other API calls to the Api Durable Object, which runs the Hono app and keeps its PostgreSQL connection open between requests. Cloudflare's documentation lists 30 seconds of CPU per request for Durable Objects and gives no separate free plan figure. Never keep a client, socket or other live state in a module. Shared state belongs in the Durable Objects in apps/api/src/objects.ts: Api for the database connection, OrderFeed for live updates and Limiter for sign-in limits.
 
-## Deploy to Cloudflare
+## Deploy
 
-Nothing is deployed yet. wrangler.jsonc holds the configuration, with a placeholder Hyperdrive id. You need a Cloudflare account and a hosted PostgreSQL database.
+Live at https://saffron.gautamgoklani.com. Vercel serves the site and forwards /api to a Cloudflare Worker, so cookies stay on one domain. The Worker reaches a Neon PostgreSQL database in Singapore through Hyperdrive. vercel.json and wrangler.jsonc hold the configuration.
 
-1. Sign in with `pnpm exec wrangler login`.
-2. Create the database connection and paste the id it prints into wrangler.jsonc. Keep caching disabled, or guests could see old orders and free tables:
+- **Site**: the Vercel project is connected to this GitHub repository. A push to main deploys the site. API calls from preview deployments reach the production database.
+- **API**: run `pnpm run deploy` after changing apps/api or packages. A push does not deploy it. Sign in first with `pnpm exec wrangler login`.
+- **Database**: run `pnpm db:migrate` with DATABASE_URL set to the direct Neon connection string before deploying a change that adds a migration.
 
-   ```sh
-   pnpm exec wrangler hyperdrive create saffron-courtyard --caching-disabled --connection-string="postgres://..."
-   ```
+ADMIN_PASSWORD, SESSION_SECRET and PROXY_KEY are plain text variables on the Worker. PROXY_KEY is also a Config variable in Vercel's production environment, with the same value. Anyone with access to those dashboards can read them. Never add them to wrangler.jsonc, because this repository is public. To change one, edit it in the Cloudflare dashboard. After changing PROXY_KEY in both places, redeploy the site too. The Worker uses it to trust the visitor address Vercel reports, so sign-in limits count each visitor separately.
 
-3. Create the photo store with `pnpm exec wrangler r2 bucket create saffron-courtyard-photos`.
-4. Run `pnpm db:migrate` with DATABASE_URL set to the hosted database. Repeat this before any deployment that adds a migration.
-5. Run `pnpm run deploy`. It builds the site and API and creates the Durable Objects.
-6. Set the staff password and a long random session secret. Staff sign-in stays unavailable until both are set:
+Vercel does not forward WebSockets, so the live customer account polls for order changes every five seconds.
 
-   ```sh
-   pnpm exec wrangler secret put ADMIN_PASSWORD
-   pnpm exec wrangler secret put SESSION_SECRET
-   ```
+Dish photo uploads are off in production until R2 is enabled in the Cloudflare dashboard. Then run `pnpm exec wrangler r2 bucket create saffron-courtyard-photos`, move r2_buckets from apps/web/vite.config.ts to wrangler.jsonc and deploy the API.
 
-Before a public launch, set both Turnstile keys together: TURNSTILE_SECRET as a secret, and VITE_TURNSTILE_KEY in the environment when building. Set up database backups and decide how long to keep guest records. Replace the sample location, hours and contact information. After deploying, try demo sign-in and the staff dashboard, then check CPU time per request and look for "exceeded resource limits" errors in the Workers dashboard. Local measurements only approximate it. The Api object is created in Asia-Pacific, so host the database there too, or change locationHint in worker.ts before the first deployment.
+To set this up on other accounts, create a Hyperdrive configuration with `--caching-disabled`, or guests could see old orders and free tables. Put its id and the site address in wrangler.jsonc, and the Worker address in vercel.json.
+
+Before a public launch, set both Turnstile keys together: TURNSTILE_SECRET on the Worker, and VITE_TURNSTILE_KEY in Vercel. Set up database backups and decide how long to keep guest records. Replace the sample location, hours and contact information. After deploying, try demo sign-in and the staff dashboard, then check CPU time per request and look for "exceeded resource limits" errors in the Workers dashboard. Local measurements only approximate it. The Api object is created in Asia-Pacific, so host the database there too, or change locationHint in worker.ts before the first deployment.

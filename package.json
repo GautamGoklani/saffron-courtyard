@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env --import tsx apps/api/dev.ts",
     "build": "vite build apps/web",
-    "deploy": "pnpm build && wrangler deploy --config apps/web/dist/saffron_courtyard/wrangler.json",
+    "deploy": "wrangler deploy",
     "check": "tsc --noEmit && tsc --noEmit -p apps/api",
     "test": "vitest run tests/",
     "e2e": "playwright test e2e",

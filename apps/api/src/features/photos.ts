@@ -7,9 +7,14 @@ import { readMenu } from "../../../../packages/database/repository";
 import { uploadPath } from "../../../../packages/shared";
 import { imageType } from "./image";
 
+function store() {
+  if (!env.PHOTOS)
+    throw new HTTPException(503, { message: "Photo uploads are not set up." });
+  return env.PHOTOS;
+}
 export const photoRoutes = new Hono();
 photoRoutes.get("/:id", async (c) => {
-  const photo = await env.PHOTOS.get(z.uuid().parse(c.req.param("id")));
+  const photo = await store().get(z.uuid().parse(c.req.param("id")));
   if (!photo) throw new HTTPException(404, { message: "Photo not found" });
   return new Response(photo.body, {
     headers: {
@@ -22,14 +27,14 @@ photoRoutes.get("/:id", async (c) => {
   });
 });
 /** Clears uploads that were never attached to a dish, or were replaced. */
-async function tidy() {
+async function tidy(photos: R2Bucket) {
   const used = new Set((await readMenu()).map((dish) => dish.photo));
-  const { objects } = await env.PHOTOS.list();
+  const { objects } = await photos.list();
   const stale = objects.filter(
     (o) =>
       Date.now() - +o.uploaded > 86400000 && !used.has(uploadPath + o.key),
   );
-  if (stale.length) await env.PHOTOS.delete(stale.map((o) => o.key));
+  if (stale.length) await photos.delete(stale.map((o) => o.key));
 }
 export const staffPhotos = new Hono();
 staffPhotos.post(
@@ -43,15 +48,16 @@ staffPhotos.post(
     },
   }),
   async (c) => {
+    const photos = store();
     const data = await c.req.arrayBuffer();
     const contentType = imageType(new Uint8Array(data, 0, Math.min(12, data.byteLength)));
     if (!contentType)
       throw new HTTPException(400, {
         message: "Choose a JPEG, PNG or WebP photo.",
       });
-    await tidy();
+    await tidy(photos);
     const id = crypto.randomUUID();
-    await env.PHOTOS.put(id, data, { httpMetadata: { contentType } });
+    await photos.put(id, data, { httpMetadata: { contentType } });
     return c.json(uploadPath + id, 201);
   },
 );
